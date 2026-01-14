@@ -1,0 +1,26 @@
+resource_group_name = "rg-azure-aks"
+location            = "eastus"
+
+storage_account_name = "tfstateazureaks"
+
+vnet_name         = "vnet-aks"
+vnet_address_space = ["10.0.0.0/16"]
+
+appgateway_public_ip_name = "pubip-appgateway"
+
+aks_cluster_name   = "aks-cluster"
+kubernetes_version = "1.33"
+
+aks_system_node_count = 1
+aks_user_node_count   = 1
+aks_node_vm_size      = "Standard_D2s_v3"
+
+aks_enable_auto_scaling = true
+aks_min_count           = 1
+aks_max_count           = 3
+
+tags = {
+  Environment = "Production"
+  Project     = "Azure-AKS"
+  ManagedBy   = "Terraform"
+}
